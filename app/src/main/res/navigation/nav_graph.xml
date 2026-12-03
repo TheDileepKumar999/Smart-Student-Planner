@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_dashboard">
+
+    <fragment
+        android:id="@+id/navigation_dashboard"
+        android:name="com.dileepkumar.smartstudentplanner.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/navigation_timetable"
+        android:name="com.dileepkumar.smartstudentplanner.ui.timetable.TimetableFragment"
+        android:label="@string/nav_timetable"
+        tools:layout="@layout/fragment_timetable" />
+
+    <fragment
+        android:id="@+id/navigation_attendance"
+        android:name="com.dileepkumar.smartstudentplanner.ui.attendance.AttendanceFragment"
+        android:label="@string/nav_attendance"
+        tools:layout="@layout/fragment_attendance" />
+
+    <fragment
+        android:id="@+id/navigation_tasks"
+        android:name="com.dileepkumar.smartstudentplanner.ui.tasks.TasksContainerFragment"
+        android:label="@string/nav_tasks"
+        tools:layout="@layout/fragment_tasks_container" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.dileepkumar.smartstudentplanner.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/navigation_subjects"
+        android:name="com.dileepkumar.smartstudentplanner.ui.subjects.SubjectsFragment"
+        android:label="@string/nav_subjects"
+        tools:layout="@layout/fragment_subjects" />
+
+    <fragment
+        android:id="@+id/navigation_study_timer"
+        android:name="com.dileepkumar.smartstudentplanner.ui.studytimer.StudyTimerFragment"
+        android:label="@string/nav_timer"
+        tools:layout="@layout/fragment_study_timer" />
+
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.dileepkumar.smartstudentplanner.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <fragment
+        android:id="@+id/navigation_study_routine"
+        android:name="com.dileepkumar.smartstudentplanner.ui.studyroutine.StudyRoutineFragment"
+        android:label="My Study Routine"
+        tools:layout="@layout/fragment_study_routine" />
+
+    <fragment
+        android:id="@+id/navigation_about_studenfy"
+        android:name="com.dileepkumar.smartstudentplanner.ui.settings.AboutStudenfyFragment"
+        android:label="@string/about_app"
+        tools:layout="@layout/fragment_about_studenfy" />
+
+</navigation>

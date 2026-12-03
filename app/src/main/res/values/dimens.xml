@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default Mobile Phone Dimensions -->
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="dialog_padding">20dp</dimen>
+    <dimen name="dialog_max_width">380dp</dimen>
+    <dimen name="content_max_width">600dp</dimen>
+    <dimen name="dashboard_stats_spacing">8dp</dimen>
+</resources>

@@ -1,0 +1,216 @@
+<resources>
+    <string name="app_name">Studenfy</string>
+    <string name="app_full_name">Studenfy — Smart Student Planner</string>
+    <string name="app_tagline">Organize your classes, attendance, assignments and study sessions effortlessly.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_timetable">Timetable</string>
+    <string name="nav_attendance">Attendance</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_timer">Study Timer</string>
+    <string name="nav_subjects">My Subjects</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Auth -->
+    <string name="welcome_title">Welcome to Studenfy</string>
+    <string name="welcome_subtitle">Your all-in-one personal academic companion.</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_sign_up">Sign Up</string>
+    <string name="btn_guest_mode">Continue as Guest (Offline)</string>
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Sign in to access your student profile and planner.</string>
+    <string name="email_hint">Email Address</string>
+    <string name="password_hint">Password</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="name_hint">Full Name</string>
+    <string name="college_hint">College / School Name (Optional)</string>
+    <string name="semester_hint">Semester / Class (Optional)</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="forgot_password_instruction">Enter your registered email address to reset your password.</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="no_account">Don\'t have an account? Sign Up</string>
+    <string name="already_have_account">Already have an account? Login</string>
+    <string name="guest_banner_text">You are currently using Guest Mode (Offline). Your data is safely stored on this device.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_hello">Hello, %1$s 👋</string>
+    <string name="dashboard_today">Today\'s Schedule</string>
+    <string name="no_classes_today">No classes scheduled for today. Enjoy your day!</string>
+    <string name="next_class_header">Next Up</string>
+    <string name="total_classes_today">Total classes: %1$d</string>
+    <string name="attendance_summary">Attendance Summary</string>
+    <string name="pending_assignments">Pending Assignments</string>
+    <string name="upcoming_exams">Upcoming Exams</string>
+    <string name="tomorrow_preview">Tomorrow\'s Classes</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="btn_quick_add_subject">Add Subject</string>
+    <string name="btn_quick_add_class">Add Class</string>
+    <string name="btn_quick_add_task">Add Task</string>
+    <string name="btn_quick_start_timer">Start Timer</string>
+
+    <!-- Subjects -->
+    <string name="my_subjects_title">My Subjects</string>
+    <string name="add_subject">Add Subject</string>
+    <string name="edit_subject">Edit Subject</string>
+    <string name="subject_name">Subject Name</string>
+    <string name="subject_code">Subject Code (e.g. CS101)</string>
+    <string name="teacher_name">Teacher Name</string>
+    <string name="room_number">Room / Classroom Number</string>
+    <string name="subject_notes">Notes / Syllabus info</string>
+    <string name="subject_color">Subject Color</string>
+    <string name="delete_subject_title">Delete Subject?</string>
+    <string name="delete_subject_message">Are you sure you want to delete \"%1$s\"? This will also remove associated timetable slots and attendance records.</string>
+    <string name="no_subjects_empty">No subjects added yet.\nTap \'+\' to add your first subject!</string>
+    <string name="search_subjects_hint">Search subjects...</string>
+
+    <!-- Timetable -->
+    <string name="my_timetable_title">My Timetable</string>
+    <string name="add_class">Add Class</string>
+    <string name="edit_class">Edit Class</string>
+    <string name="select_subject">Select Subject</string>
+    <string name="start_time">Start Time</string>
+    <string name="end_time">End Time</string>
+    <string name="copy_day">Copy Timetable</string>
+    <string name="copy_day_prompt">Copy schedule from %1$s to:</string>
+    <string name="mark_holiday">Mark as Holiday</string>
+    <string name="unmark_holiday">Unmark Holiday</string>
+    <string name="holiday_badge">Holiday / Day Off</string>
+    <string name="timing_overlap_warning">Warning: This class overlaps with an existing class (%1$s - %2$s).</string>
+    <string name="time_invalid_warning">End time must be after start time.</string>
+    <string name="delete_class_title">Delete Class?</string>
+    <string name="delete_class_message">Are you sure you want to remove this class from your timetable?</string>
+    <string name="no_classes_day">No classes scheduled for this day.</string>
+
+    <!-- Days of Week -->
+    <string name="monday">Monday</string>
+    <string name="tuesday">Tuesday</string>
+    <string name="wednesday">Wednesday</string>
+    <string name="thursday">Thursday</string>
+    <string name="friday">Friday</string>
+    <string name="saturday">Saturday</string>
+    <string name="sunday">Sunday</string>
+
+    <!-- Attendance -->
+    <string name="attendance_title">Attendance Tracker</string>
+    <string name="mark_present">Present</string>
+    <string name="mark_absent">Absent</string>
+    <string name="mark_leave">Leave</string>
+    <string name="unrecorded">Unrecorded</string>
+    <string name="overall_attendance">Overall Attendance</string>
+    <string name="target_attendance">Target: %1$d%%</string>
+    <string name="low_attendance_warning">Your attendance in %1$s is below %2$d%%. Attend more classes!</string>
+    <string name="on_track">You are well on track!</string>
+    <string name="filter_all_subjects">All Subjects</string>
+    <string name="filter_by_date">Filter by Date</string>
+    <string name="attendance_history">Attendance History</string>
+
+    <!-- Tasks & Assignments -->
+    <string name="tasks_title">Tasks &amp; Exams</string>
+    <string name="tab_assignments">Assignments</string>
+    <string name="tab_exams">Exams</string>
+    <string name="add_assignment">Add Assignment</string>
+    <string name="edit_assignment">Edit Assignment</string>
+    <string name="assignment_title">Assignment Title</string>
+    <string name="assignment_desc">Description</string>
+    <string name="due_date">Due Date &amp; Time</string>
+    <string name="priority">Priority</string>
+    <string name="priority_low_label">Low</string>
+    <string name="priority_medium_label">Medium</string>
+    <string name="priority_high_label">High</string>
+    <string name="status_pending">Pending</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="overdue">Overdue</string>
+    <string name="due_tomorrow">Due Tomorrow</string>
+    <string name="delete_assignment_confirm">Delete this assignment?</string>
+
+    <!-- Exams -->
+    <string name="add_exam">Add Exam</string>
+    <string name="edit_exam">Edit Exam</string>
+    <string name="exam_title">Exam Title (e.g. Midterm, Final)</string>
+    <string name="exam_date_time">Exam Date &amp; Time</string>
+    <string name="exam_duration">Duration (Minutes)</string>
+    <string name="days_left">%1$d days left</string>
+    <string name="exam_today">Today!</string>
+    <string name="delete_exam_confirm">Delete this exam schedule?</string>
+
+    <!-- Study Timer -->
+    <string name="study_timer_title">Study Focus Timer</string>
+    <string name="pomodoro_mode">Pomodoro (25m / 5m)</string>
+    <string name="custom_timer_mode">Custom Timer</string>
+    <string name="study_time_label">Focus Duration: %1$d min</string>
+    <string name="break_time_label">Break Duration: %1$d min</string>
+    <string name="timer_focus_state">Focus Time</string>
+    <string name="timer_break_state">Break Time</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Resume</string>
+    <string name="btn_reset">Reset</string>
+    <string name="study_history">Study Sessions History</string>
+    <string name="total_focused">Total Focused Today: %1$d min</string>
+
+    <!-- Settings & Profile -->
+    <string name="settings_title">Settings</string>
+    <string name="profile_title">Student Profile</string>
+    <string name="theme_title">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System Default</string>
+    <string name="notifications_title">Notifications &amp; Reminders</string>
+    <string name="notification_daily_briefing">Tomorrow\'s Schedule Reminder (8 PM)</string>
+    <string name="notification_attendance_prompt">Unrecorded Attendance Reminders</string>
+    <string name="notification_task_reminders">Assignment &amp; Exam Deadlines</string>
+    <string name="quiet_hours">Quiet Hours (No notifications)</string>
+    <string name="attendance_threshold">Attendance Warning Threshold</string>
+    <string name="week_start">First Day of Week</string>
+    <string name="backup_restore_title">Backup &amp; Restore</string>
+    <string name="export_data">Export Backup (JSON)</string>
+    <string name="import_data">Restore from Backup</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="about_app">About Studenfy</string>
+    <string name="cloud_sync_title">Local Data &amp; Storage</string>
+    <string name="sync_now">Sync Now</string>
+    <string name="last_synced">Last synced: %1$s</string>
+    <string name="sync_status_offline">Offline mode active</string>
+    <string name="sync_status_online">Connected &amp; Synced</string>
+    <string name="btn_logout">Log Out</string>
+
+    <!-- Common Actions -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="confirm">Confirm</string>
+    <string name="success">Success</string>
+    <string name="error">Error</string>
+    <string name="field_required">This field is required</string>
+
+    <!-- Photo Crop & Edit -->
+    <string name="edit_photo_title">Edit Profile Photo</string>
+    <string name="crop_shape_circle">Circle</string>
+    <string name="crop_shape_rounded">Rounded</string>
+    <string name="crop_shape_square">Square</string>
+    <string name="desc_zoom_in">Zoom in photo</string>
+    <string name="desc_zoom_out">Zoom out photo</string>
+    <string name="desc_rotate_left">Rotate photo left 90 degrees</string>
+    <string name="desc_rotate_right">Rotate photo right 90 degrees</string>
+    <string name="desc_reset">Reset photo transformations</string>
+    <string name="desc_save_photo">Save cropped profile photo</string>
+    <string name="desc_cancel_edit">Cancel photo editing</string>
+    <string name="saving_photo_progress">Saving photo...</string>
+    <string name="loading_photo_progress">Loading image...</string>
+    <string name="photo_edit_hint">Pinch or use buttons to zoom. Drag to reposition.</string>
+    <string name="photo_updated_success">Profile photo updated successfully!</string>
+    <string name="photo_crop_current">✂️ Crop &amp; Edit Current Photo</string>
+
+    <!-- About & Creator -->
+    <string name="app_tagline_short">Plan. Learn. Achieve.</string>
+    <string name="developer_name">Dileep Kumar</string>
+    <string name="developer_role">Lead Developer &amp; Creator</string>
+    <string name="made_with_care">Made with care by Dileep Kumar</string>
+    <string name="contact_and_support">Contact &amp; Support</string>
+    <string name="support_email">dileepkumar.developer@gmail.com</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+</resources>

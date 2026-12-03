@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for Night / Dark Mode. -->
+    <style name="Theme.SmartStudentPlanner" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">#818CF8</item>
+        <item name="colorOnPrimary">#1E1B4B</item>
+        <item name="colorPrimaryContainer">#312E81</item>
+        <item name="colorOnPrimaryContainer">#E0E7FF</item>
+
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">#2DD4BF</item>
+        <item name="colorOnSecondary">#042F2E</item>
+        <item name="colorSecondaryContainer">#115E59</item>
+        <item name="colorOnSecondaryContainer">#CCFBF1</item>
+
+        <!-- Tertiary brand color. -->
+        <item name="colorTertiary">#FB923C</item>
+        <item name="colorOnTertiary">#431407</item>
+        <item name="colorTertiaryContainer">#7C2D12</item>
+        <item name="colorOnTertiaryContainer">#FFEDD5</item>
+
+        <!-- Background & Surface -->
+        <item name="android:colorBackground">@color/background_dark</item>
+        <item name="colorSurface">@color/surface_dark</item>
+        <item name="colorSurfaceVariant">@color/surface_variant_dark</item>
+        <item name="colorOutline">@color/outline_dark</item>
+        
+        <!-- Status Bar & Navigation Bar -->
+        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/surface_dark</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="StudenfyCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">@color/surface_dark</item>
+    </style>
+
+    <style name="StudenfyCardOutlined" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/outline_dark</item>
+        <item name="cardBackgroundColor">@color/surface_dark</item>
+    </style>
+
+    <style name="StudenfyChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">12dp</item>
+    </style>
+</resources>

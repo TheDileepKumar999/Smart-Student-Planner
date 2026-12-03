@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 7-8 inch Tablet & Foldable Dimensions (sw600dp) -->
+    <dimen name="screen_padding_horizontal">32dp</dimen>
+    <dimen name="screen_padding_vertical">24dp</dimen>
+    <dimen name="card_corner_radius">18dp</dimen>
+    <dimen name="dialog_padding">28dp</dimen>
+    <dimen name="dialog_max_width">520dp</dimen>
+    <dimen name="content_max_width">720dp</dimen>
+    <dimen name="dashboard_stats_spacing">16dp</dimen>
+</resources>
