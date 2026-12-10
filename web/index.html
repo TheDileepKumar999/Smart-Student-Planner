@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studenfy — Smart Student Planner (Desktop & Web)</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F46E5">
+</head>
+<body>
+
+  <!-- Responsive Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-badge">S</div>
+      <div class="logo-text">
+        <h1>Studenfy</h1>
+        <p>Smart Student Planner</p>
+      </div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active" data-view="dashboard">
+        <span class="icon">🏠</span>
+        <span>Dashboard</span>
+      </li>
+      <li class="nav-item" data-view="timetable">
+        <span class="icon">📅</span>
+        <span>Timetable</span>
+      </li>
+      <li class="nav-item" data-view="subjects">
+        <span class="icon">📚</span>
+        <span>Subjects</span>
+      </li>
+      <li class="nav-item" data-view="attendance">
+        <span class="icon">📋</span>
+        <span>Attendance</span>
+      </li>
+      <li class="nav-item" data-view="tasks">
+        <span class="icon">📝</span>
+        <span>Assignments</span>
+      </li>
+      <li class="nav-item" data-view="exams">
+        <span class="icon">🎯</span>
+        <span>Exam Planner</span>
+      </li>
+      <li class="nav-item" data-view="timer">
+        <span class="icon">⏱️</span>
+        <span>Study Timer</span>
+      </li>
+      <li class="nav-item" data-view="settings">
+        <span class="icon">⚙️</span>
+        <span>Settings & Sync</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <span>PC / Web Edition</span>
+      <span>v1.0.0</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-wrapper">
+    <header class="top-navbar">
+      <h2 class="page-title" id="pageTitle">Home Dashboard</h2>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Mode">🌓</button>
+        <button class="btn btn-tonal" onclick="exportBackupJson()">💾 Export Data</button>
+      </div>
+    </header>
+
+    <main class="content-body">
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="view-section active">
+        <div style="margin-bottom: 24px;">
+          <h2 id="greetingText" style="font-size: 1.8rem;">Hello, Student 👋</h2>
+          <p id="dateText" style="color: var(--text-secondary); margin-top: 4px;">Today</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="statClassesToday" style="color: var(--primary);">0</div>
+            <div class="stat-label">Classes Today</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statAttendance" style="color: var(--secondary);">100%</div>
+            <div class="stat-label">Attendance Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="statPendingTasks" style="color: var(--tertiary);">0</div>
+            <div class="stat-label">Pending Tasks</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Column -->
+          <div>
+            <!-- Next Class Card -->
+            <div id="nextClassCard" class="next-class-card" style="display: none;">
+              <div class="next-class-badge">NEXT SCHEDULED CLASS</div>
+              <div class="next-class-name" id="nextClassName">Subject Name</div>
+              <div class="next-class-meta">
+                <span id="nextClassTime">⏰ 10:00 AM - 11:30 AM</span>
+                <span id="nextClassRoom">📍 Room N/A</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3>Today's Classes</h3>
+                <button class="btn btn-tonal" onclick="switchView('timetable')">View Full Week</button>
+              </div>
+              <div id="todayScheduleList"></div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <div class="card" style="margin-bottom: 20px;">
+              <h3 style="margin-bottom: 14px;">Quick Actions</h3>
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button class="btn btn-tonal" onclick="openAddSubjectModal()">+ Add New Subject</button>
+                <button class="btn btn-tonal" onclick="openAddClassModal()">+ Add Timetable Class</button>
+                <button class="btn btn-tonal" onclick="openAddTaskModal()">+ Add Assignment Task</button>
+                <button class="btn btn-tonal" onclick="openAddExamModal()">+ Add Exam Date</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-bottom: 10px;">Cloud & Backup</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;">
+                Your data is stored locally in your browser and is 100% compatible with the Studenfy Android app. Export or import backups anytime.
+              </p>
+              <button class="btn btn-outline" style="width: 100%;" onclick="switchView('settings')">Manage Sync & Backups</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Timetable -->
+      <section id="view-timetable" class="view-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <div class="timetable-days-nav" id="timetableDaysNav"></div>
+          <button class="btn btn-primary" onclick="openAddClassModal()">+ Add Class</button>
+        </div>
+        <div class="card">
+          <div id="timetableSlotsList"></div>
+        </div>
+      </section>
+
+      <!-- View: Subjects -->
+      <section id="view-subjects" class="view-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <p style="color: var(--text-secondary);">Manage all your enrolled courses and color codes.</p>
+          <button class="btn btn-primary" onclick="openAddSubjectModal()">+ Add Subject</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;" id="subjectsGrid"></div>
+      </section>
+
+      <!-- View: Attendance -->
+      <section id="view-attendance" class="view-section">
+        <div class="card">
+          <h3 style="margin-bottom: 16px;">Subject-wise Attendance</h3>
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Total Classes</th>
+                  <th>Present</th>
+                  <th>Absent</th>
+                  <th>Percentage</th>
+                  <th>Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Tasks -->
+      <section id="view-tasks" class="view-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <p style="color: var(--text-secondary);">Keep track of upcoming homework, projects, and assignments.</p>
+          <button class="btn btn-primary" onclick="openAddTaskModal()">+ Add Task</button>
+        </div>
+        <div id="tasksList"></div>
+      </section>
+
+      <!-- View: Exams -->
+      <section id="view-exams" class="view-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <p style="color: var(--text-secondary);">Countdown and schedule for all your tests and mid-terms.</p>
+          <button class="btn btn-primary" onclick="openAddExamModal()">+ Add Exam</button>
+        </div>
+        <div id="examsList"></div>
+      </section>
+
+      <!-- View: Study Timer -->
+      <section id="view-timer" class="view-section">
+        <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 40px 20px;">
+          <h2>Focus & Study Timer</h2>
+          <p style="color: var(--text-secondary); margin-top: 6px;">Stay focused with Pomodoro study intervals</p>
+          
+          <div class="timer-display" id="timerDisplay">25:00</div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btnTimerStart" onclick="startTimer()" style="padding: 12px 32px; font-size: 1.1rem;">▶ Start Focus</button>
+            <button class="btn btn-primary" id="btnTimerPause" onclick="pauseTimer()" style="padding: 12px 32px; font-size: 1.1rem; display: none; background-color: var(--tertiary);">⏸ Pause</button>
+            <button class="btn btn-outline" onclick="resetTimer(25)" style="padding: 12px 24px;">Reset (25m)</button>
+            <button class="btn btn-outline" onclick="resetTimer(5)" style="padding: 12px 24px;">Break (5m)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Settings & Sync -->
+      <section id="view-settings" class="view-section">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div class="card">
+            <h3 style="margin-bottom: 16px;">Student Profile</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="profName" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="profEmail" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Course / Major</label>
+              <input type="text" id="profCourse" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Target Attendance (%)</label>
+              <input type="number" id="profTargetAtt" class="form-control" value="75">
+            </div>
+            <button class="btn btn-primary" onclick="saveProfileSettings()">Save Profile</button>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 16px;">Android Backup & Restore</h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px;">
+              You can export this data into a JSON backup file and import it directly into the <strong>Studenfy Android app</strong> via Storage Access Framework, or restore an Android backup here.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <button class="btn btn-tonal" onclick="exportBackupJson()">📥 Export JSON Backup</button>
+              <label class="btn btn-outline" style="text-align: center; cursor: pointer;">
+                📤 Import Studenfy Backup File
+                <input type="file" accept=".json" style="display: none;" onchange="importBackupJson(event)">
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal: Add Subject -->
+  <div class="modal-backdrop" id="modalSubject">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Add Subject</h3>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Subject Name *</label>
+        <input type="text" id="inputSubName" class="form-control" placeholder="e.g. Operating Systems">
+      </div>
+      <div class="form-group">
+        <label>Subject Code (Optional)</label>
+        <input type="text" id="inputSubCode" class="form-control" placeholder="e.g. CS301">
+      </div>
+      <div class="form-group">
+        <label>Subject Color</label>
+        <input type="color" id="inputSubColor" class="form-control" value="#4F46E5" style="height: 44px; padding: 4px;">
+      </div>
+      <div class="form-group">
+        <label>Teacher Name (Optional)</label>
+        <input type="text" id="inputSubTeacher" class="form-control" placeholder="e.g. Dr. Roy">
+      </div>
+      <div class="form-group">
+        <label>Classroom / Room Number (Optional)</label>
+        <input type="text" id="inputSubRoom" class="form-control" placeholder="e.g. Hall B / Room 204">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveSubject()">Save Subject</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Class Slot -->
+  <div class="modal-backdrop" id="modalClass">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Add Class to Timetable</h3>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Select Subject *</label>
+        <select id="inputClassSubject" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label>Start Time (HH:MM) *</label>
+        <input type="time" id="inputClassStartTime" class="form-control" value="09:00">
+      </div>
+      <div class="form-group">
+        <label>End Time (HH:MM) *</label>
+        <input type="time" id="inputClassEndTime" class="form-control" value="10:30">
+      </div>
+      <div class="form-group">
+        <label>Room Number (Optional)</label>
+        <input type="text" id="inputClassRoom" class="form-control" placeholder="e.g. Lab 1">
+      </div>
+      <div class="form-group">
+        <label>Teacher (Optional)</label>
+        <input type="text" id="inputClassTeacher" class="form-control" placeholder="e.g. Prof. Smith">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveClassSlot()">Save Class</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Task -->
+  <div class="modal-backdrop" id="modalTask">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Add Assignment / Task</h3>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Task Title *</label>
+        <input type="text" id="inputTaskTitle" class="form-control" placeholder="e.g. Complete Lab Report 3">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="inputTaskSubject" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" id="inputTaskDueDate" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Description / Notes</label>
+        <textarea id="inputTaskDesc" class="form-control" rows="3" placeholder="Optional notes..."></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveTask()">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Exam -->
+  <div class="modal-backdrop" id="modalExam">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Add Exam</h3>
+        <button class="icon-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Exam Name *</label>
+        <input type="text" id="inputExamName" class="form-control" placeholder="e.g. Final Semester Exam">
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="inputExamSubject" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label>Exam Date *</label>
+        <input type="date" id="inputExamDate" class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Exam Time</label>
+        <input type="text" id="inputExamTime" class="form-control" placeholder="e.g. 10:00 AM">
+      </div>
+      <div class="form-group">
+        <label>Exam Hall / Room</label>
+        <input type="text" id="inputExamRoom" class="form-control" placeholder="e.g. Auditorium / Hall 2">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveExam()">Save Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Gradle cache
+.gradle/
+**/.gradle/
+caches/
+**/caches/
+daemon/
+native/
+kotlin-profile/
+
+# Build files
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+
+# Local settings
+local.properties
+
+# Logs
+*.log
+
+
+# Gradle downloaded distributions
+**/wrapper/dists/
+
+# Gradle cache
+**/caches/
+**/daemon/
+**/native/
+**/kotlin-profile/
+
+# Build output
+**/build/
+
+
+
+# Gradle downloaded files
+.gradle/
+**/.gradle/
+**/wrapper/dists/
+
+# Build files
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
